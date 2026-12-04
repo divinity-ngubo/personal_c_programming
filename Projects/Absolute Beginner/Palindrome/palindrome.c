@@ -17,8 +17,7 @@ void palindrome(char* ptr){
     strcpy(temp, ptr);
 
     for (int i = 0; i < length; ++i){
-        str[i] = ptr[length - 1 -i];
-        str[i] = toupper(str[i]);
+        str[i] = toupper(ptr[length - 1 -i]);
         ptr[i] = toupper(ptr[i]);
    }
 

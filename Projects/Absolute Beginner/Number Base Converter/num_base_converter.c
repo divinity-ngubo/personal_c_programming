@@ -2,60 +2,21 @@
 Program that converts a decimal user input into binary/decimal as specified by user selection
 Chumani Ngubo
 v0 - 04 Oct 2026 @22h24 
+v0.1 - 03 Dec 2026 @17h36
 */
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <math.h>
+#include "conversions.h"
 
-void to_binary(double num){
+int main(){
 
-      char str[2] = "";
-    int rem, whole = (int)num, real;
-    float dec = num - whole;
-    char bits[32] = "";
+    char unit_frm, unit_to, value[33] = "";
 
-    do{
-        rem = whole%2;
-        whole /= 2;
-        sprintf(str,"%d", rem);
-        strcat(bits, str);
-
-    }while(whole != 0);
-
-    int len = (strlen(bits));
-
-    for(int i = 0; i<len/2; ++i){
-        char temp = bits[i];
-        bits[i] = bits[len - 1 - i ];
-        bits[len - i - 1] = temp;
-    }
-    
-    if(dec != 0.0){
-        strcat(bits, ".");
-        do{ 
-            double floating = dec*2;
-            real = (int)floating;
-            dec = floating - real;
-            sprintf(str, "%d", real);
-            strcat(bits, str);
-        }while(dec != 0);
-    }
-
-    printf("%s\n", bits);
-    
-}
-
-int main(void){
-
-    double num;
-
-    do{
-        printf("Enter a positive number: \n");
-        scanf("%lf",&num);
-    }while(num<0);
-
-    to_binary(num);
-    return 0;
+    printf("Please enter a unit to convert from (H - for hexadecimal, D - for decimal, B - for binary): ");
+    scanf(" %c", &unit_frm);
+    printf("\nPlease enter a unit to convert to (H - for hexadecimal, D - for decimal, B - for binary): ");
+    scanf(" %c", &unit_to);
+    printf("\nPlease enter the value you want to convert: ");
+    scanf(" %s", value);
+    return 0
+    ;
 }
