@@ -6,7 +6,7 @@
 void toHexadecimal(int num);
 void toBinary(int num);
 void str_reverse(char* str);
-int toDecimal(char *str);
+int toDecimal(char *str, char base);
 
 
 void str_reverse(char* str){
@@ -20,8 +20,6 @@ void str_reverse(char* str){
     }
     printf("0b%s\n", str);
 }
-
-
 
 void toBinary(int num){
 
@@ -76,11 +74,11 @@ void toHexadecimal(int num){
     printf("0X%s\n", hexadeci);
 }
 
-int toDecimal(char* str){
+int toDecimal(char* str, char base){
 
-    int length = strlen(str);
-    int total = 0;
+    int length = strlen(str), total = 0, digit;
     char deci[33] = ""; 
+    base = toupper(base);
 
     for(int i=0; i< (length/2) ; i++){
         char temp = str[length - 1 - i]; 
@@ -90,44 +88,52 @@ int toDecimal(char* str){
 
     for(int i = 0; i<length; i++){
 
-        if(str[i] == '1') {total += (pow(2, i)*1);}
-        else{total += (pow(2, i)*0);}
+        if (base == 'B'){
+            if(str[i] == '1') {total += (pow(2, i)*1);}
+            else {total += (pow(2, i)*0);}
+        }
+        else{
+            if(isalpha(str[i])){
 
+            }
+            else{
+
+            }
+        }
         }
 
     return total;
     }
 
-
-
 void conversion(char frm, char to, char* value){
 
     frm = toupper(frm);
     to = toupper(to);
+    int val = toDecimal(value, frm);
 
     switch(frm){
         case('B'):
             if (to == 'H'){
-
+                toHexadecimal(val);
             }
             else{
-
+                val;
             }
             break;
         case('D'):
             if (to == 'B'){
-
+               toBinary(val);
             }
             else{
-                
+                toHexadecimal(val);
             }            
             break;
         case('H'):
             if (to == 'B'){
-
+                toBinary(val);
             }
             else{
-                
+                val;
             }            
             break;
     }
