@@ -2,14 +2,16 @@
 #include <stdio.h>
 #include <math.h>
 #include <ctype.h>
+#include <stdlib.h>
 
-void toHexadecimal(int num);
-void toBinary(int num);
-void str_reverse(char* str);
+
+char* toHexadecimal(int num);
+char* toBinary(int num);
+//void str_reverse(char* str);
 int toDecimal(char *str, char base);
 
 
-void str_reverse(char* str){
+/*void str_reverse(char* str){
 
     int length = strlen(str);
 
@@ -19,11 +21,11 @@ void str_reverse(char* str){
         str[i] = temp;
     }
     printf("0b%s\n", str);
-}
+}*/
 
-void toBinary(int num){
+char* toBinary(int num){
 
-    char binary[33] = "";
+    static char binary[33] = "";
 
     while(num!=0){
 
@@ -38,12 +40,12 @@ void toBinary(int num){
         binary[length - 1 - i] = binary[i];
         binary[i] = temp;
     }
-    printf("0b%s\n", binary);
+    return binary;
 }
 
-void toHexadecimal(int num){
+char* toHexadecimal(int num){
 
-    char hexadeci[33] = "";
+    static char hexadeci[33] = "";
 
     while(num!=0){
 
@@ -71,39 +73,48 @@ void toHexadecimal(int num){
         hexadeci[length - 1 - i] = hexadeci[i];
         hexadeci[i] = temp;
     }
-    printf("0X%s\n", hexadeci);
+    return hexadeci;
 }
 
 int toDecimal(char* str, char base){
 
     int length = strlen(str), total = 0, digit;
-    char deci[33] = ""; 
+    //char deci[33] = ""; 
     base = toupper(base);
 
-    for(int i=0; i< (length/2) ; i++){
+    /*for(int i=0; i< (length/2) ; i++){
         char temp = str[length - 1 - i]; 
         str[length - 1 - i] = str[i];
         str[i] = temp;
-    }
+    }*/
+
+    if(base == 'D'){
+            return atoi(str);
+        }
 
     for(int i = 0; i<length; i++){
 
         if (base == 'B'){
-            if(str[i] == '1') {total += (pow(2, i)*1);}
-            else {total += (pow(2, i)*0);}
+            int n = length - 1 - i;
+            total += (pow(2, n)* (str[i] - '0'));
         }
-        else{
-            if(isalpha(str[i])){
 
+        else if (base == 'H'){
+            if(isalpha(str[i])){
+                digit = toupper(str[i]) - 'A' + 10;
+                total = total * 16 + digit;
             }
             else{
-
+                char temp[2] = {str[i], '\0'};
+                digit = atoi(temp);
+                total = total * 16 + digit;
             }
         }
         }
 
     return total;
     }
+
 
 void conversion(char frm, char to, char* value){
 
@@ -114,27 +125,30 @@ void conversion(char frm, char to, char* value){
     switch(frm){
         case('B'):
             if (to == 'H'){
-                toHexadecimal(val);
+                printf("The conversion of %s from '%c' to '%c' is  %s\n", value, frm, to,toHexadecimal(val));
             }
             else{
-                val;
+                printf("The conversion of %s from '%c' to '%c' is %d\n", value, frm, to, val);
+                
             }
             break;
         case('D'):
             if (to == 'B'){
-               toBinary(val);
+               printf("The conversion of %s from '%c' to '%c' is  %s\n", value, frm, to, toBinary(val));
             }
             else{
-                toHexadecimal(val);
+                printf("The conversion of %s from '%c' to '%c' is  %s\n", value, frm, to,toHexadecimal(val));
             }            
             break;
         case('H'):
             if (to == 'B'){
-                toBinary(val);
+                printf("The conversion of %s from '%c' to '%c' is %s\n", value, frm, to, toBinary(val));
             }
             else{
-                val;
+                printf("The conversion of %s from '%c' to '%c' is %d\n", value, frm, to, val);
             }            
             break;
+
+
     }
 }
