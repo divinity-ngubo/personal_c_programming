@@ -6,7 +6,7 @@
 #define COLS 20
 #define MAX_SIZE 200
 
-int x_pos = 5, y_pos = 10;
+int x_change = 0, y_change = 0;
 
 void gameboard(int rows, int cols);
 void movement(int x, int y);
@@ -22,9 +22,11 @@ typedef struct{
    int x_pos, y_pos; 
 }snake;
 
+snake snake_ = {.x_pos = 5, .y_pos = 10};
+
 void gameboard(int rows, int cols){
 
-    char board[ROWS][COLS];
+    static char board[ROWS][COLS];
 
     for(int i=0; i<rows; i++){
         for(int j=0; j<cols; j++){
@@ -38,8 +40,9 @@ void gameboard(int rows, int cols){
             }
         }
         }
+    
 
-    board[x_pos-1][y_pos-1] = '@'; 
+    board[snake_.x_pos-1][snake_.y_pos-1] = '@'; 
 
     for(int i=0; i<rows; i++){
         for(int j=0; j<cols; j++){
@@ -61,11 +64,12 @@ void keyboard(char key){
     }
 }
 void movement(int x, int y){
+     
+    snake_.x_pos += x; 
+    snake_.y_pos+= y;
 
-    //static keyword to enable the variables to retain their values even after function has returned
-    static int x_change = 0, y_change = 0;   
+    printf("%d\n", snake_.y_pos);
+
     
-    x_change += x; 
-    y_change+=y ;
-    printf("%d\n", y_change);
+
 }

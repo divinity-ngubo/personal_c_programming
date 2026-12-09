@@ -13,10 +13,15 @@ v0 - 09 Dec 2026 @20h02*/
 int main(){
 
     gameboard(ROWS, COLS);
-    for(int i=0; i<3; i++){
-        keyboard('W');
-    }
-    
+    char ch;
+    do{
+        printf("Enter\n");
+        scanf(" %c",&ch);
+        ch = toupper(ch);
+        keyboard(ch);
+        gameboard(ROWS, COLS);
+    }while(ch != 'X');
+
     return 0;
 
 }
