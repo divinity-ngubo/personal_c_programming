@@ -1,5 +1,5 @@
 /*Program that repeatedly applies the Collatz rules to a given integer value n until it reaches 1 
-printing ever intermediate value and iteration count, where:
+printing every intermediate value and iteration count, where:
 even: n = n/2
 odd: n = 3n + 1
 
