@@ -3,7 +3,7 @@ printing every intermediate value and iteration count, where:
 even: n = n/2
 odd: n = 3n + 1
 
-v0 - 30 Nov 2025 @01h03
+v0 - 30 Nov 2026 @01h03
 Ngubo Chumani 
  */
 
