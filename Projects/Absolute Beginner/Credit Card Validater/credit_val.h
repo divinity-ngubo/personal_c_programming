@@ -18,10 +18,9 @@ void luhn_checksum(char* str){
 
     for (int i=0; i<length; i++){
 
-        int num = str[i] - '0';                           //converts a character to an integer
+        int num = str[i] - '0';                    //converts a character to an integer
 
-
-
+        //checks if element is not a digit
         if (!isdigit(str[i])){
 
             if (cmp1 == 0  || cmp2 == 0){
